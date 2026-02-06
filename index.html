@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetar Server</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Press Start 2P', cursive;
+}
+
+body {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(15, 12, 41, 0.92),
+            rgba(48, 43, 99, 0.92),
+            rgba(36, 36, 62, 0.92)
+        ),
+        url("bg.jpg") center / cover no-repeat;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+@media (min-width: 769px) {
+    body {
+        background-attachment: fixed;
+    }
+}
+
+.container {
+    text-align: center;
+    padding: 50px;
+    background: rgba(0, 0, 0, 0.72);
+    border: 6px solid #4834d4;
+    box-shadow: 0 0 40px rgba(190, 46, 221, 0.4);
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #be2edd;
+    text-shadow: 4px 4px #4834d4;
+    margin-bottom: 40px;
+}
+
+.ip-label {
+    font-size: 0.8rem;
+    color: #7ed6df;
+    display: block;
+    margin-bottom: 15px;
+}
+
+#server-ip {
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 50px;
+    align-items: center;
+}
+
+.btn {
+    padding: 20px 30px;
+    border: 4px solid #ffffff;
+    background: #4834d4;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+    min-width: 320px;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    background: #be2edd;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 0 #24243e;
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.btn-discord {
+    background: #5865F2;
+}
+
+.btn-donate {
+    background: #be2edd;
+}
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    font-size: 0.6rem;
+    color: #576574;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>MAGNETAR</h1>
+
+    <span class="ip-label">АЙПИ СЕРВЕРА:</span>
+    <span id="server-ip">magnetar.joinserver.xyz</span>
+
+    <div class="btn-group">
+        <button class="btn" id="copy-btn" onclick="copyIP()">СКОПИРОВАТЬ IP</button>
+
+        <a href="https://magnetar.trademc.org/" target="_blank" class="btn btn-donate">
+            ПОДДЕРЖАТЬ ПРОЕКТ
+        </a>
+
+        <a href="https://discord.gg/cfAb5m22X" target="_blank" class="btn btn-discord">
+            DISCORD
+        </a>
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 MAGNETAR PROJECT
+</div>
+
+<script>
+function copyIP() {
+    const ipText = document.getElementById("server-ip").innerText;
+    const copyBtn = document.getElementById("copy-btn");
+    const originalText = copyBtn.innerText;
+
+    const textarea = document.createElement("textarea");
+    textarea.value = ipText;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+
+    try {
+        document.execCommand("copy");
+        copyBtn.innerText = "СКОПИРОВАНО!";
+        copyBtn.style.background = "#2ed573";
+    } catch (e) {}
+
+    document.body.removeChild(textarea);
+
+    setTimeout(() => {
+        copyBtn.innerText = originalText;
+        copyBtn.style.background = "#4834d4";
+    }, 1800);
+}
+</script>
+
+</body>
+</html>
